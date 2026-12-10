@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092250-0689-MehrdadPlanarThinRingCore",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer. In the graph $G_{2,n}$ on $\\mathbb{Z}^2$, distinct vertices are adjacent if their sup-norm distance is at most $n$. A core is a finite nonempty set in which each vertex has at least as many neighbors inside the set as outside it.\n\nLet $D_n$ consist of the primitive vectors $d=(a,b)\\in\\mathbb{Z}^2$ with $0<\\lVert d\\rVert_\\infty\\le n$ and with $a>0$ or $a=0<b$. Here primitive means $\\gcd(|a|,|b|)=1$. Set $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and form the real zonotope $H_n=\\sum_{d\\in D_n}[0,k_d d]$ by Minkowski addition. Write $P_n$ for $H_n$ translated so that both coordinate minima are zero. For a lattice point $p$ and a nonnegative integer $j$, write $B_j(p)=p+[-j,j]^2$ for the closed real square. The thin ring is\n$$\nR_n=\\{p\\in P_n\\cap\\mathbb{Z}^2:B_{n+1}(p)\\not\\subseteq P_n\\}.\n$$\n\nIs $R_n$ a core of $G_{2,n}$ for every $n\\ge 1$? Equivalently, for every $n\\ge 1$, is $R_n$ nonempty and does every $p\\in R_n$ satisfy\n$$\n|R_n\\cap B_n(p)|\\ge 2n^2+2n+1?\n$$\nThe closed-square count includes $p$ itself. Finiteness follows from the boundedness of $P_n$.",
+          "title": "Mehrdad’s §7.2 question on the planar thin-ring core",
+          "value": "Theorem 5.6 constructs a planar core by retaining the shell outside radius-$2n$ erosion. The question asks whether radius-$n+1$ erosion already leaves enough points to meet the local majority condition at every ring site."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数。在以 $\\mathbb{Z}^2$ 为顶点集的图 $G_{2,n}$ 中，两个不同顶点当且仅当它们的无穷范数距离不超过 $n$ 时相邻。核心是一个有限非空顶点集，其中每个顶点在集合内的邻点数至少等于它在集合外的邻点数。\n\n令 $D_n$ 由所有满足 $0<\\lVert d\\rVert_\\infty\\le n$ 的本原格向量 $d=(a,b)\\in\\mathbb{Z}^2$ 中，第一坐标为正或第一坐标为零且第二坐标为正的向量组成。本原指 $\\gcd(|a|,|b|)=1$。取 $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$，将实线段 $[0,k_d d]$ 作闵可夫斯基和，得到带状多面体 $H_n=\\sum_{d\\in D_n}[0,k_d d]$。将 $H_n$ 平移，使两个坐标的最小值都为零，所得区域记作 $P_n$。对格点 $p$ 和非负整数 $j$，记 $B_j(p)=p+[-j,j]^2$ 为实平面中的闭正方形。定义薄环\n$$\nR_n=\\{p\\in P_n\\cap\\mathbb{Z}^2:B_{n+1}(p)\\not\\subseteq P_n\\}.\n$$\n\n是否对每个 $n\\ge 1$，$R_n$ 都是 $G_{2,n}$ 的核心？等价地，是否对每个 $n\\ge 1$，$R_n$ 非空且其中每个 $p$ 都满足\n$$\n|R_n\\cap B_n(p)|\\ge 2n^2+2n+1?\n$$\n闭正方形计数包含中心 $p$ 本身。$P_n$ 有界，因此 $R_n$ 是有限集。",
+          "title": "Mehrdad 第 7.2 节的平面薄环核心问题",
+          "value": "定理 5.6 保留半径 $2n$ 侵蚀所得内层之外的壳，以此构造平面核心。原题问半径 $n+1$ 的侵蚀是否已能留下足够格点，使每个薄环格点都满足局部多数条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Navid Mehrdad"
+        ],
+        "locator": "§7.2, p. 17 (printed and PDF), the thin-ring definition and the sentence “It remains open whether this ring is a core for every radius.”",
+        "path": "README.md",
+        "prior_credit": "Navid Mehrdad posed the all-radius question in §7.2 and reported exact checks for radii 1 through 10. TrureTuring’s pinned Lean theorem MehrdadAllRadii.thin_ring_minimum gives the required lower bound for every positive radius, with a lattice vertex in the ring attaining equality.",
+        "revision": "20068d759c8bd07dba31e2a25515c57cce50b575",
+        "sha256": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a"
+      },
+      "state": "preparing",
+      "target_digest": "3db491153d54830511fbc3b44b41b22e4e736476d6e3c0a6233cd43ded108780"
+    }
+  }
 }
