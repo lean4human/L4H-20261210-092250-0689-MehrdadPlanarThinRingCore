@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer. In the graph $G_{2,n}$ on $\\mathbb{Z}^2$, distinct vertices are adjacent if their sup-norm distance is at most $n$. A core is a finite nonempty set in which each vertex has at least as many neighbors inside the set as outside it.",
+      "id": "graph-and-core",
+      "lean_fragment": "def MehrdadPlanarThinRing.box (n : ℕ) (p : ℤ × ℤ) : Finset (ℤ × ℤ) :=\n  Finset.Icc (p.1 - n) (p.1 + n) ×ˢ Finset.Icc (p.2 - n) (p.2 + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_n$ consist of the primitive vectors $d=(a,b)\\in\\mathbb{Z}^2$ with $0<\\lVert d\\rVert_\\infty\\le n$ and with $a>0$ or $a=0<b$. Here primitive means $\\gcd(|a|,|b|)=1$.",
+      "id": "primitive-directions",
+      "lean_fragment": "def MehrdadPlanarThinRing.directions (n : ℕ) : Finset (ℤ × ℤ) :=\n  ((Finset.Icc (0 : ℤ) n) ×ˢ Finset.Icc (-(n : ℤ)) n).filter fun d =>\n    (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and form the real zonotope $H_n=\\sum_{d\\in D_n}[0,k_d d]$ by Minkowski addition. Write $P_n$ for $H_n$ translated so that both coordinate minima are zero.",
+      "id": "generators-and-hull",
+      "lean_fragment": "def MehrdadPlanarThinRing.generator (n : ℕ) (d : ℤ × ℤ) : ℤ × ℤ :=\n  (n / max d.1.natAbs d.2.natAbs : ℕ) • d\n\ndef MehrdadPlanarThinRing.embed (p : ℤ × ℤ) : ℝ × ℝ := (p.1, p.2)\n\n/-- The real generator sum with its coordinate minima translated to zero. -/\ndef MehrdadPlanarThinRing.hull (n : ℕ) : Set (ℝ × ℝ) :=\n  let ds := MehrdadPlanarThinRing.directions n\n  let offset := ∑ d ∈ ds,\n    (min 0 (MehrdadPlanarThinRing.generator n d).1,\n      min 0 (MehrdadPlanarThinRing.generator n d).2)\n  {MehrdadPlanarThinRing.embed (-offset)} +\n    ∑ d ∈ ds, segment ℝ 0 (MehrdadPlanarThinRing.embed (MehrdadPlanarThinRing.generator n d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a lattice point $p$ and a nonnegative integer $j$, write $B_j(p)=p+[-j,j]^2$ for the closed real square.",
+      "id": "closed-lattice-window",
+      "lean_fragment": "/-- The closed lattice square includes the center and its four corners. -/\ndef MehrdadPlanarThinRing.box (n : ℕ) (p : ℤ × ℤ) : Finset (ℤ × ℤ) :=\n  Finset.Icc (p.1 - n) (p.1 + n) ×ˢ Finset.Icc (p.2 - n) (p.2 + n)\n\ndef MehrdadPlanarThinRing.erosion (K : Set (ℝ × ℝ)) (k : ℕ) : Set (ℤ × ℤ) :=\n  {p | ∀ q ∈ MehrdadPlanarThinRing.box k p, MehrdadPlanarThinRing.embed q ∈ K}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR_n=\\{p\\in P_n\\cap\\mathbb{Z}^2:B_{n+1}(p)\\not\\subseteq P_n\\}.\n$$",
+      "id": "thin-ring-membership",
+      "lean_fragment": "def MehrdadPlanarThinRing.erosion (K : Set (ℝ × ℝ)) (k : ℕ) : Set (ℤ × ℤ) :=\n  {p | ∀ q ∈ MehrdadPlanarThinRing.box k p, MehrdadPlanarThinRing.embed q ∈ K}\n\n/-- For the convex hull, the lattice test detects the same exclusion as the real square. -/\ndef MehrdadPlanarThinRing.ring (K : Set (ℝ × ℝ)) (n : ℕ) : Set (ℤ × ℤ) :=\n  {p | MehrdadPlanarThinRing.embed p ∈ K ∧ p ∉ MehrdadPlanarThinRing.erosion K (n + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $R_n$ a core of $G_{2,n}$ for every $n\\ge 1$? Equivalently, for every $n\\ge 1$, is $R_n$ nonempty and does every $p\\in R_n$ satisfy\n$$\n|R_n\\cap B_n(p)|\\ge 2n^2+2n+1?\n$$",
+      "id": "all-radii-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (MehrdadPlanarThinRing.ring (MehrdadPlanarThinRing.hull n) n).Nonempty ∧\n    ∀ p ∈ MehrdadPlanarThinRing.ring (MehrdadPlanarThinRing.hull n) n,\n      2 * n * n + 2 * n + 1 ≤\n        (MehrdadPlanarThinRing.neighbors (MehrdadPlanarThinRing.hull n) n p).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The closed-square count includes $p$ itself. Finiteness follows from the boundedness of $P_n$.",
+      "id": "center-and-finiteness",
+      "lean_fragment": "/-- The real generator sum with its coordinate minima translated to zero. -/\ndef MehrdadPlanarThinRing.hull (n : ℕ) : Set (ℝ × ℝ) :=\n  let ds := MehrdadPlanarThinRing.directions n\n  let offset := ∑ d ∈ ds,\n    (min 0 (MehrdadPlanarThinRing.generator n d).1,\n      min 0 (MehrdadPlanarThinRing.generator n d).2)\n  {MehrdadPlanarThinRing.embed (-offset)} +\n    ∑ d ∈ ds, segment ℝ 0 (MehrdadPlanarThinRing.embed (MehrdadPlanarThinRing.generator n d))\n\n/-- The closed lattice square includes the center and its four corners. -/\ndef MehrdadPlanarThinRing.box (n : ℕ) (p : ℤ × ℤ) : Finset (ℤ × ℤ) :=\n  Finset.Icc (p.1 - n) (p.1 + n) ×ˢ Finset.Icc (p.2 - n) (p.2 + n)\n\ndef MehrdadPlanarThinRing.erosion (K : Set (ℝ × ℝ)) (k : ℕ) : Set (ℤ × ℤ) :=\n  {p | ∀ q ∈ MehrdadPlanarThinRing.box k p, MehrdadPlanarThinRing.embed q ∈ K}\n\n/-- For the convex hull, the lattice test detects the same exclusion as the real square. -/\ndef MehrdadPlanarThinRing.ring (K : Set (ℝ × ℝ)) (n : ℕ) : Set (ℤ × ℤ) :=\n  {p | MehrdadPlanarThinRing.embed p ∈ K ∧ p ∉ MehrdadPlanarThinRing.erosion K (n + 1)}\n\n/-- The count is taken in the closed radius-n square intersected with the ring. -/\nnoncomputable def MehrdadPlanarThinRing.neighbors (K : Set (ℝ × ℝ)) (n : ℕ)\n    (p : ℤ × ℤ) : Finset (ℤ × ℤ) := by\n  classical\n  exact (MehrdadPlanarThinRing.box n p).filter (· ∈ MehrdadPlanarThinRing.ring K n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lattice is planar and $n\\in\\mathbb{Z}_{\\ge 1}$. Choosing the opposite representative for any generator translates the zonotope by a lattice vector, which preserves the ring and its neighborhood counts up to translation.",
+      "id": "dimension-and-translation",
+      "lean_fragment": "def MehrdadPlanarThinRing.hull (n : ℕ) : Set (ℝ × ℝ) :=\n  let ds := MehrdadPlanarThinRing.directions n\n  let offset := ∑ d ∈ ds,\n    (min 0 (MehrdadPlanarThinRing.generator n d).1,\n      min 0 (MehrdadPlanarThinRing.generator n d).2)\n  {MehrdadPlanarThinRing.embed (-offset)} +\n    ∑ d ∈ ds, segment ℝ 0 (MehrdadPlanarThinRing.embed (MehrdadPlanarThinRing.generator n d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20068d759c8bd07dba31e2a25515c57cce50b575",
+  "reading": {
+    "en": {
+      "contribution": "The fixed Lean proposition captures the affirmative answer through nonemptiness and a closed-window bound at every ring site. A proof contribution may cite the pinned TrureTuring theorem and supply the two conjuncts.",
+      "credit": "Navid Mehrdad posed the question in arXiv:2611.18633v1, Section 7.2, page 17, and reported checks for radii 1 through 10. TrureTuring records the later all-radius Lean result under MehrdadAllRadii.thin_ring_minimum and cites its public mathematical solution in issue 36932.",
+      "motivation": "The planar upper bound in Theorem 5.6 uses the shell outside radius-2n erosion. Section 7.2 asks whether the thinner radius-(n+1) shell meets the same local majority condition for every positive radius.",
+      "statement": "Let $n$ be a positive integer. In the graph $G_{2,n}$ on $\\mathbb{Z}^2$, distinct vertices are adjacent if their sup-norm distance is at most $n$. A core is a finite nonempty set in which each vertex has at least as many neighbors inside the set as outside it.\n\nLet $D_n$ consist of the primitive vectors $d=(a,b)\\in\\mathbb{Z}^2$ with $0<\\lVert d\\rVert_\\infty\\le n$ and with $a>0$ or $a=0<b$. Here primitive means $\\gcd(|a|,|b|)=1$. Set $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and form the real zonotope $H_n=\\sum_{d\\in D_n}[0,k_d d]$ by Minkowski addition. Write $P_n$ for $H_n$ translated so that both coordinate minima are zero. For a lattice point $p$ and a nonnegative integer $j$, write $B_j(p)=p+[-j,j]^2$ for the closed real square. The thin ring is\n$$\nR_n=\\{p\\in P_n\\cap\\mathbb{Z}^2:B_{n+1}(p)\\not\\subseteq P_n\\}.\n$$\n\nIs $R_n$ a core of $G_{2,n}$ for every $n\\ge 1$? Equivalently, for every $n\\ge 1$, is $R_n$ nonempty and does every $p\\in R_n$ satisfy\n$$\n|R_n\\cap B_n(p)|\\ge 2n^2+2n+1?\n$$\nThe closed-square count includes $p$ itself. Finiteness follows from the boundedness of $P_n$.",
+      "title": "Mehrdad’s §7.2 question on the planar thin-ring core"
+    },
+    "zh": {
+      "contribution": "冻结命题把肯定回答写成薄环非空和所有环内格点的闭方窗计数下界。证明稿可引用固定版本的 TrureTuring 定理，分别给出环成员见证和全称下界。",
+      "credit": "Navid Mehrdad 在 arXiv:2611.18633v1 第 17 页第 7.2 节提出问题，并报告半径 1 至 10 的检查。后续全半径 Lean 结果登记在 TrureTuring 的 MehrdadAllRadii.thin_ring_minimum，档案引向第 36932 号议题中的公开数学解答。",
+      "motivation": "定理 5.6 以半径 2n 的闭方窗侵蚀得到平面核心壳。第 7.2 节问，对每个正整数半径，改用半径 n+1 的闭方窗侵蚀后，较薄的环是否仍满足核心的局部多数条件。",
+      "statement": "设 $n$ 为正整数。在以 $\\mathbb{Z}^2$ 为顶点集的图 $G_{2,n}$ 中，两个不同顶点当且仅当它们的无穷范数距离不超过 $n$ 时相邻。核心是一个有限非空顶点集，其中每个顶点在集合内的邻点数至少等于它在集合外的邻点数。\n\n令 $D_n$ 由所有满足 $0<\\lVert d\\rVert_\\infty\\le n$ 的本原格向量 $d=(a,b)\\in\\mathbb{Z}^2$ 中，第一坐标为正或第一坐标为零且第二坐标为正的向量组成。本原指 $\\gcd(|a|,|b|)=1$。取 $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$，将实线段 $[0,k_d d]$ 作闵可夫斯基和，得到带状多面体 $H_n=\\sum_{d\\in D_n}[0,k_d d]$。将 $H_n$ 平移，使两个坐标的最小值都为零，所得区域记作 $P_n$。对格点 $p$ 和非负整数 $j$，记 $B_j(p)=p+[-j,j]^2$ 为实平面中的闭正方形。定义薄环\n$$\nR_n=\\{p\\in P_n\\cap\\mathbb{Z}^2:B_{n+1}(p)\\not\\subseteq P_n\\}.\n$$\n\n是否对每个 $n\\ge 1$，$R_n$ 都是 $G_{2,n}$ 的核心？等价地，是否对每个 $n\\ge 1$，$R_n$ 非空且其中每个 $p$ 都满足\n$$\n|R_n\\cap B_n(p)|\\ge 2n^2+2n+1?\n$$\n闭正方形计数包含中心 $p$ 本身。$P_n$ 有界，因此 $R_n$ 是有限集。",
+      "title": "Mehrdad 第 7.2 节的平面薄环核心问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092250-0689-MehrdadPlanarThinRingCore",
+  "review_scope": {
+    "boundary_cases": "Primitive directions of norm exactly n are retained. Each box has inclusive coordinate endpoints. Radius one is covered. A square contained in the hull can meet its boundary and still belong to the erosion, while equality at the count threshold satisfies the inequality.",
+    "correspondence": {
+      "conclusion": "For each positive n the thin ring is nonempty, and its intersection with each closed radius-n square centered at a ring site has at least 2n^2+2n+1 lattice points.",
+      "correspondence": "The vertex degree is (2n+1)^2 minus one. The closed-window count adds the center to the number of adjacent ring vertices. This yields equation (2), represented by the filtered finset cardinality in Lean.",
+      "definitions": "Equation (3) gives the real zonotope as a primitive generator sum modulo sign. Subtract the two coordinate minima to normalize it. Integral corners of the radius-(n+1) square make the lattice erosion test equivalent by convexity.",
+      "hypotheses": "The radius n is a positive integer. The graph has vertex set Z squared, and distinct vertices are adjacent at sup-norm distance at most n. The local count applies to every point of the thin ring.",
+      "reviewer": "site-review-X__GsT8eqTfnaMN-TLCCzobF2yCj8eIZ9cwxDvKdbVU",
+      "scope": "The target is the all-radius planar core property in the designated thin ring. The source gives computations through radius ten, and Theorem 5.6 gives a planar core using radius-2n erosion. The TrureTuring witness attaining the bound is an additional conclusion.",
+      "source_statement": "Section 7.2 on page 17 of Mehrdad’s arXiv:2611.18633v1 asks whether the particular thin ring defined by failure of radius-(n+1) square containment is a core for all radii."
+    },
+    "dependencies": "Definition 1.1 and equation (2) give the closed-count characterization. Equation (3) and Appendix A.1 give the zonotope and normalization. The fixed target imports Mathlib and defines its own hull, box, erosion, ring and count.",
+    "domains": "The ambient hull is a subset of the real plane, lattice points are ordered pairs of integers with their usual real embedding, and n and the box parameter are natural numbers with n at least one in the target.",
+    "nonvacuity": "The proposition includes ring.Nonempty at every positive radius. A lattice vertex attaining the hull’s minimum first coordinate witnesses nonemptiness, since the closed radius-(n+1) square extends past the minimum. Boundedness of the hull gives a finite lattice ring.",
+    "preparer": "site-publication-20068d759c8bd07dba31e2a25515c57cce50b575",
+    "reviewer": "site-review-X__GsT8eqTfnaMN-TLCCzobF2yCj8eIZ9cwxDvKdbVU",
+    "source_sha256": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a",
+    "target_digest": "3db491153d54830511fbc3b44b41b22e4e736476d6e3c0a6233cd43ded108780"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Navid Mehrdad"
+    ],
+    "locator": "§7.2, p. 17 (printed and PDF), the thin-ring definition and the sentence “It remains open whether this ring is a core for every radius.”",
+    "path": "README.md",
+    "prior_credit": "Navid Mehrdad posed the all-radius question in §7.2 and reported exact checks for radii 1 through 10. TrureTuring’s pinned Lean theorem MehrdadAllRadii.thin_ring_minimum gives the required lower bound for every positive radius, with a lattice vertex in the ring attaining equality.",
+    "revision": "20068d759c8bd07dba31e2a25515c57cce50b575",
+    "sha256": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a"
+  },
+  "source_digest": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a",
+  "sources": {
+    "README.md": {
+      "sha256": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Pointwise\n\n/-- Primitive lattice directions, taking the representative with positive first\ncoordinate, or positive second coordinate when the first is zero. -/\ndef MehrdadPlanarThinRing.directions (n : ℕ) : Finset (ℤ × ℤ) :=\n  ((Finset.Icc (0 : ℤ) n) ×ˢ Finset.Icc (-(n : ℤ)) n).filter fun d =>\n    (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs\n\ndef MehrdadPlanarThinRing.generator (n : ℕ) (d : ℤ × ℤ) : ℤ × ℤ :=\n  (n / max d.1.natAbs d.2.natAbs : ℕ) • d\n\ndef MehrdadPlanarThinRing.embed (p : ℤ × ℤ) : ℝ × ℝ := (p.1, p.2)\n\n/-- The real generator sum with its coordinate minima translated to zero. -/\ndef MehrdadPlanarThinRing.hull (n : ℕ) : Set (ℝ × ℝ) :=\n  let ds := MehrdadPlanarThinRing.directions n\n  let offset := ∑ d ∈ ds,\n    (min 0 (MehrdadPlanarThinRing.generator n d).1,\n      min 0 (MehrdadPlanarThinRing.generator n d).2)\n  {MehrdadPlanarThinRing.embed (-offset)} +\n    ∑ d ∈ ds, segment ℝ 0 (MehrdadPlanarThinRing.embed (MehrdadPlanarThinRing.generator n d))\n\n/-- The closed lattice square includes the center and its four corners. -/\ndef MehrdadPlanarThinRing.box (n : ℕ) (p : ℤ × ℤ) : Finset (ℤ × ℤ) :=\n  Finset.Icc (p.1 - n) (p.1 + n) ×ˢ Finset.Icc (p.2 - n) (p.2 + n)\n\ndef MehrdadPlanarThinRing.erosion (K : Set (ℝ × ℝ)) (k : ℕ) : Set (ℤ × ℤ) :=\n  {p | ∀ q ∈ MehrdadPlanarThinRing.box k p, MehrdadPlanarThinRing.embed q ∈ K}\n\n/-- For the convex hull, the lattice test detects the same exclusion as the real square. -/\ndef MehrdadPlanarThinRing.ring (K : Set (ℝ × ℝ)) (n : ℕ) : Set (ℤ × ℤ) :=\n  {p | MehrdadPlanarThinRing.embed p ∈ K ∧ p ∉ MehrdadPlanarThinRing.erosion K (n + 1)}\n\n/-- The count is taken in the closed radius-n square intersected with the ring. -/\nnoncomputable def MehrdadPlanarThinRing.neighbors (K : Set (ℝ × ℝ)) (n : ℕ)\n    (p : ℤ × ℤ) : Finset (ℤ × ℤ) := by\n  classical\n  exact (MehrdadPlanarThinRing.box n p).filter (· ∈ MehrdadPlanarThinRing.ring K n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (MehrdadPlanarThinRing.ring (MehrdadPlanarThinRing.hull n) n).Nonempty ∧\n    ∀ p ∈ MehrdadPlanarThinRing.ring (MehrdadPlanarThinRing.hull n) n,\n      2 * n * n + 2 * n + 1 ≤\n        (MehrdadPlanarThinRing.neighbors (MehrdadPlanarThinRing.hull n) n p).card\n",
+    "state": "preparing",
+    "target_digest": "3db491153d54830511fbc3b44b41b22e4e736476d6e3c0a6233cd43ded108780"
+  },
+  "target_id": "proposition"
+}
