@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The radius starts at one, and the endpoints p_i minus n and p_i plus n are included in each window.",
+      "clause": "graph-and-core",
+      "conclusion": "Every vertex has (2n+1)^2 minus one available neighbors. The majority condition is equivalent to at least 2n^2+2n+1 points in the closed square including the center.",
+      "definitions": "The two inclusive integer intervals describe the closed sup-norm neighborhood of a lattice vertex. Removing its center gives the graph's open neighborhood.",
+      "dependencies": "Definition 1.1 and equation (2) establish this correspondence. Lean encodes the resulting closed count using its lattice box and filtered cardinality.",
+      "hypotheses": "The graph has no loops, adjacency allows distance exactly n, and the candidate core is a finite nonempty set of lattice points.",
+      "nonvacuity": "The complete Lean proposition explicitly requires ring nonemptiness, so an empty ring cannot fulfill the core claim through a vacuous local condition.",
+      "quantifiers": "The fixed graph is planar with integer vertices. For every positive n, the degree comparison applies at each member of the prospective core.",
+      "scope_and_credit": "Navid Mehrdad gives the core definition and planar criterion on page 1. This clause captures the local majority rule at dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is excluded. When the first coordinate is zero only the upward primitive vertical vector passes, and the positive horizontal unit vector is included.",
+      "clause": "primitive-directions",
+      "conclusion": "The direction finset consists exactly of the primitive representatives specified in the source clause, including primitive directions whose norm equals n.",
+      "definitions": "The first coordinate is in the closed interval from zero to n, the second from negative n to n, and coprimality of their natural absolute values means gcd one.",
+      "dependencies": "The direction definition uses only integer intervals, natural absolute values, and natural coprimality. Equation (3) allows the chosen sign representatives.",
+      "hypotheses": "The positive-coordinate filter enforces a positive first coordinate or a zero first and positive second coordinate. The interval bounds enforce the sup-norm limit.",
+      "nonvacuity": "At every n at least one, the two positive coordinate unit vectors satisfy the interval, sign, and coprimality conditions.",
+      "quantifiers": "For the given positive radius n, the direction finset runs through precisely one signed representative of every primitive lattice direction with norm at most n.",
+      "scope_and_credit": "Equation (3) gives the primitive directions modulo sign. The frozen manuscript spells out the first-coordinate convention for its planar presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vector of norm n has multiplier one. The zero endpoint and the scaled generator endpoint both belong to the segment.",
+      "clause": "generators-and-hull",
+      "conclusion": "The Minkowski sum is the paper's zonotope up to lattice translation, and its two coordinate minima become zero after subtracting the integral offset.",
+      "definitions": "Natural division by the maximum of the two absolute coordinates gives the floor multiplier. The hull is the real segment sum translated by the negative of the summed coordinate minima.",
+      "dependencies": "The generator, embed and hull definitions implement equation (3). The normalization corresponds to Appendix A.1 and preserves lattice distances.",
+      "hypotheses": "Every direction in the finset has a positive integer norm. Integer coordinates embed into the real plane before taking each closed segment.",
+      "nonvacuity": "The finite family includes the two coordinate directions and each segment is nonempty. The real zonotope is nonempty, convex and bounded.",
+      "quantifiers": "Each retained direction contributes one closed real segment to the finite Minkowski sum for each fixed positive radius.",
+      "scope_and_credit": "The real zonotope is Mehrdad's construction. The sign convention and translating the coordinate minima are coordinate choices for the same question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The box includes its boundary and the center. At radius zero it consists of the center alone, and both erosion and count windows used in the target have positive radii.",
+      "clause": "closed-lattice-window",
+      "conclusion": "All lattice points in the box lie in the convex hull exactly when the real square does, because the lattice box contains its four corners.",
+      "definitions": "The real square is the translate of the Cartesian square from minus j to j. Lean uses exactly the lattice points of this square in the erosion test.",
+      "dependencies": "Integer intervals implement the source square from page 1. Convexity of the normalized zonotope justifies reducing real containment to the integer-box condition.",
+      "hypotheses": "The center and radius are integral. For the erosion equivalence the tested real polygon is a convex Minkowski sum of real segments.",
+      "nonvacuity": "The center belongs to every such box and its integer corners generate the complete real square by convex combinations.",
+      "quantifiers": "For any lattice center and nonnegative integer window radius, the integer box is formed by taking both inclusive coordinate intervals.",
+      "scope_and_credit": "The paper defines the closed real square. The lattice-only test is a faithful encoding for this convex hull and integer radii.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the entire closed square lies in the hull, even with boundary contact, the center is excluded from the thin ring. A square corner outside the hull certifies noncontainment.",
+      "clause": "thin-ring-membership",
+      "conclusion": "The conjunction in the Lean ring predicate represents p in the lattice hull and p outside its radius-(n+1) erosion, exactly as in Section 7.2.",
+      "definitions": "The ring consists of points embedded in the normalized real hull whose closed radius-(n+1) square fails containment in that hull.",
+      "dependencies": "The ring depends on embed and erosion. This audit uses the hull's convexity to pass between the real square and the integer-box predicate.",
+      "hypotheses": "Hull membership is required. Erosion tests every lattice point of the closed box, and its four lattice corners suffice by convexity.",
+      "nonvacuity": "A lattice vertex with minimal first coordinate belongs to the ring because its square reaches strictly past that coordinate minimum.",
+      "quantifiers": "For each positive n and each integer pair p, ring membership applies the membership and erosion tests at that same p.",
+      "scope_and_credit": "The ring definition is the thin ring in Mehrdad's Section 7.2. The paper's proved planar shell uses radius 2n for its erosion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes radius one and allows equality at the threshold. The positive-radius quantifier also covers every radius beyond the paper's finite checks.",
+      "clause": "all-radii-lower-bound",
+      "conclusion": "The graph formulation and its closed-count reformulation ask whether every thin ring is a core. In Lean the required direction is threshold less than or equal to count.",
+      "definitions": "The target pairs nonemptiness with a closed-neighborhood lower bound. The filtered lattice box counts precisely the points of the thin ring in the prescribed square.",
+      "dependencies": "The equivalence follows from equation (2), the box filter, and the boundedness of the normalized zonotope. The Lean target depends on its Mathlib definitions.",
+      "hypotheses": "The graph radius and count radius are n, the erosion radius is n+1, and the local count is required only at members of the ring.",
+      "nonvacuity": "The explicit Nonempty conjunct requires a witness in the ring for each radius, independent of the universal condition on its members.",
+      "quantifiers": "Lean universally quantifies over natural n subject to one at most n, and then over every integer center belonging to that same radius's ring.",
+      "scope_and_credit": "Mehrdad poses the all-radius question on page 17. The recorded TrureTuring declaration addresses it in the affirmative, with a stronger equality witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points on the closed-window boundary are counted if they belong to the ring. The simple graph convention excludes the center from open adjacency.",
+      "clause": "center-and-finiteness",
+      "conclusion": "The center contributes one to the card of the filtered box. The ring is finite because its lattice points lie in a bounded coordinate rectangle.",
+      "definitions": "The window is a finset of integer pairs with inclusive endpoints. Globally the ring is a subset of the lattice points in the bounded zonotope.",
+      "dependencies": "The inclusive Finset.Icc product and its ring filter give the local count. Global finiteness follows from the real segment-sum hull in Lean.",
+      "hypotheses": "The center is assumed to lie in the ring. Each finite real segment provides finite coordinate bounds for the hull.",
+      "nonvacuity": "The center lies in its own closed square, and the separate nonempty conjunct ensures that the theorem supplies a center for each radius.",
+      "quantifiers": "For every ring center p the count includes p once. The boundedness argument applies to the complete ring for each fixed positive radius.",
+      "scope_and_credit": "This is the closed-ball convention stated below equation (2). The finite-set premise is part of Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The axes follow the same sign transport as all other primitive directions. The sum can also have zero net displacement.",
+      "clause": "dimension-and-translation",
+      "conclusion": "A lattice translation takes each real square and lattice center to their translated counterparts, preserving both erosion membership and local counts.",
+      "definitions": "Reversing a generator replaces its segment by its translate by the negative of the generator vector. Adding such shifts gives a lattice translation of the sum.",
+      "dependencies": "The hull offset acts coordinatewise through the real embedding. Equation (3) gives representative independence and Appendix A.1 specifies normalization.",
+      "hypotheses": "Only representatives of the same opposite primitive pairs change, so their floor multipliers remain the same, and every resulting translation is integral.",
+      "nonvacuity": "The translation sends any ring vertex witness to a ring vertex witness, and every positive integer radius is in the target domain.",
+      "quantifiers": "The radius ranges over positive integers and the lattice is two-dimensional. A change of chosen direction signs is permitted at each radius.",
+      "scope_and_credit": "The source formulation is invariant under integral translation. The goal uses one normalized hull to represent this geometric question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d4afed1421bce268a44d73c4007115456d2d3c01b29b89612b18757e0733293a",
+  "repository": "lean4human/L4H-20261210-092250-0689-MehrdadPlanarThinRingCore",
+  "reviewer_operation": "site-review-X__GsT8eqTfnaMN-TLCCzobF2yCj8eIZ9cwxDvKdbVU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Section 7.2 against Definition 1.1, equations (2) and (3), and Appendix A.1 of the fixed paper. The clauses account for the planar lattice graph, primitive signed directions and floor multipliers, normalized convex real hull, closed lattice windows, failure of containment at radius n+1, positive-radius quantification, nonemptiness, and the universal closed-window threshold including the center. The bounded hull provides global finiteness. The original question and the frozen proposition therefore give the same affirmative mathematical claim.",
+  "source_digest": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a",
+  "target_id": "proposition"
+}
