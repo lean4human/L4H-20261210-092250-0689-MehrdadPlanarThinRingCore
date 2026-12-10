@@ -24,6 +24,30 @@
           "value": "定理 5.6 保留半径 $2n$ 侵蚀所得内层之外的壳，以此构造平面核心。原题问半径 $n+1$ 的侵蚀是否已能留下足够格点，使每个薄环格点都满足局部多数条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Primitive directions of norm exactly n are retained. Each box has inclusive coordinate endpoints. Radius one is covered. A square contained in the hull can meet its boundary and still belong to the erosion, while equality at the count threshold satisfies the inequality.",
+        "correspondence": {
+          "conclusion": "For each positive n the thin ring is nonempty, and its intersection with each closed radius-n square centered at a ring site has at least 2n^2+2n+1 lattice points.",
+          "correspondence": "The vertex degree is (2n+1)^2 minus one. The closed-window count adds the center to the number of adjacent ring vertices. This yields equation (2), represented by the filtered finset cardinality in Lean.",
+          "definitions": "Equation (3) gives the real zonotope as a primitive generator sum modulo sign. Subtract the two coordinate minima to normalize it. Integral corners of the radius-(n+1) square make the lattice erosion test equivalent by convexity.",
+          "hypotheses": "The radius n is a positive integer. The graph has vertex set Z squared, and distinct vertices are adjacent at sup-norm distance at most n. The local count applies to every point of the thin ring.",
+          "reviewer": "site-review-X__GsT8eqTfnaMN-TLCCzobF2yCj8eIZ9cwxDvKdbVU",
+          "scope": "The target is the all-radius planar core property in the designated thin ring. The source gives computations through radius ten, and Theorem 5.6 gives a planar core using radius-2n erosion. The TrureTuring witness attaining the bound is an additional conclusion.",
+          "source_statement": "Section 7.2 on page 17 of Mehrdad’s arXiv:2611.18633v1 asks whether the particular thin ring defined by failure of radius-(n+1) square containment is a core for all radii."
+        },
+        "dependencies": "Definition 1.1 and equation (2) give the closed-count characterization. Equation (3) and Appendix A.1 give the zonotope and normalization. The fixed target imports Mathlib and defines its own hull, box, erosion, ring and count.",
+        "domains": "The ambient hull is a subset of the real plane, lattice points are ordered pairs of integers with their usual real embedding, and n and the box parameter are natural numbers with n at least one in the target.",
+        "evidence": {
+          "audit_sha256": "c571377e122357749c24e6c0330c666e94d8d89e9ca3953fb04cf1d0dd0300aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d4afed1421bce268a44d73c4007115456d2d3c01b29b89612b18757e0733293a"
+        },
+        "nonvacuity": "The proposition includes ring.Nonempty at every positive radius. A lattice vertex attaining the hull’s minimum first coordinate witnesses nonemptiness, since the closed radius-(n+1) square extends past the minimum. Boundedness of the hull gives a finite lattice ring.",
+        "preparer": "site-publication-20068d759c8bd07dba31e2a25515c57cce50b575",
+        "reviewer": "site-review-X__GsT8eqTfnaMN-TLCCzobF2yCj8eIZ9cwxDvKdbVU",
+        "source_sha256": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a",
+        "target_digest": "3db491153d54830511fbc3b44b41b22e4e736476d6e3c0a6233cd43ded108780"
+      },
       "source": {
         "authors": [
           "Navid Mehrdad"
@@ -34,7 +58,7 @@
         "revision": "20068d759c8bd07dba31e2a25515c57cce50b575",
         "sha256": "89afb66117ff42d07fc7ce0640548e46b23b3de7d30483c817cb61bca1f69a6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3db491153d54830511fbc3b44b41b22e4e736476d6e3c0a6233cd43ded108780"
     }
   }
